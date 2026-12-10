@@ -77,7 +77,7 @@ h3{font-weight:500;font-size:17px;letter-spacing:-.015em;margin:0}
 /* en el celular la foto va a lo ancho y se sube un poco: el objeto queda arriba y el texto abajo, sobre la noche */
 @media (max-width:899px){
   .ph{height:auto;aspect-ratio:864/1536;top:var(--y,0);-webkit-mask-image:linear-gradient(#000 62%,transparent 96%);mask-image:linear-gradient(#000 62%,transparent 96%)}
-  .ph[data-ph="0"]{--y:-28vw}
+  .ph[data-ph="0"]{--y:calc(-28vw + max(0px,100svh - 667px) * .3)}
   .ph[data-ph="1"]{--y:-16vw}
   .ph[data-ph="2"]{--y:-6vw}
   .ph[data-ph="3"]{--y:0vw}
@@ -139,8 +139,8 @@ h3{font-weight:500;font-size:17px;letter-spacing:-.015em;margin:0}
 .ring-in .sec-p{margin:32px auto 0;max-width:36ch}
 
 /* conversación: la voz de la otra persona lleva el color de su tema, como en la app */
-.stages{list-style:none;display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:28px 0 0}
-.stages li{height:40px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-2);font-size:15px;color:var(--fg-3);display:inline-flex;align-items:center;transition:background-color .3s,color .3s,box-shadow .3s}
+.stages{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0;margin:28px 0 0;max-width:420px}
+.stages li{height:40px;padding:0 4px;justify-content:center;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-2);font-size:14px;color:var(--fg-3);display:inline-flex;align-items:center;transition:background-color .3s,color .3s,box-shadow .3s}
 .stages li.on{background:var(--a-soft);box-shadow:inset 0 0 0 1px rgba(127,216,201,.5);color:var(--fg)}
 .chat{display:grid;gap:12px;margin-top:40px}
 .bub{display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;width:min(300px,88%)}
@@ -241,13 +241,14 @@ details p{margin:-8px 0 24px;color:var(--fg-2);max-width:56ch}
 .why .d-lg{max-width:15ch}
 .why-grid{display:grid;gap:48px;margin-top:56px}
 .stat{margin:0;padding-top:20px;border-top:1px solid var(--line-2)}
-.stat-n{font-weight:300;font-size:clamp(96px,28vw,200px);line-height:1;letter-spacing:-.06em;margin:0;display:flex;align-items:flex-end;gap:.12em;font-variant-numeric:tabular-nums}
-.stat-n small{font-size:15px;letter-spacing:0;font-weight:400;color:var(--fg-2);padding-bottom:.9em;line-height:1}
+.stat-n{--fs:clamp(96px,28vw,200px);font-weight:300;font-size:var(--fs);line-height:1;letter-spacing:-.06em;margin:0;display:flex;align-items:flex-end;gap:.12em;font-variant-numeric:tabular-nums}
+.stat-n small{font-size:15px;letter-spacing:0;font-weight:400;color:var(--fg-2);padding-bottom:calc(var(--fs) * .2);line-height:1}
 .stat figcaption{color:var(--fg-2);margin-top:20px;max-width:26ch}
 .prose p{font-size:17px;line-height:1.55;margin:0 0 20px;max-width:36ch;color:var(--fg-2)}
 .prose p.big{font-weight:500;font-size:clamp(26px,7vw,40px);line-height:1.1;letter-spacing:-.035em;color:var(--fg);margin-top:32px;max-width:17ch;text-wrap:balance}
 .prose .btn{margin-top:12px}
-.const{position:absolute;right:-20px;top:40px;width:min(520px,100vw);height:auto;z-index:-1}
+.const{position:absolute;right:-24px;top:24px;width:min(280px,80vw);height:auto;z-index:-1}
+.why{padding-top:200px}
 .const line{stroke:rgba(244,239,231,.28);stroke-width:.8}
 .const circle{fill:#F4EFE7}
 .const circle.one{fill:var(--a)}
@@ -312,6 +313,8 @@ details p{margin:-8px 0 24px;color:var(--fg-2);max-width:56ch}
   .sheet .form,.sheet .done{margin-top:0}
   .faq .wrap{max-width:860px}
   .why-grid{grid-template-columns:1fr 1.2fr;gap:80px}
+  .why{padding-top:clamp(96px,16vw,160px)}
+  .const{right:-20px;top:40px;width:520px}
   .foot-in{grid-template-columns:auto 1fr;align-items:center;gap:40px}
   .foot p{justify-self:end;text-align:right}
 }
@@ -319,6 +322,6 @@ details p{margin:-8px 0 24px;color:var(--fg-2);max-width:56ch}
 /* con "reducir movimiento": todo aparece ya terminado */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
-  .js .d-xl .wi,.js .hero-in>*,.js .ink,.js .chat>*{opacity:1;transform:none}
+  .js .d-xl .wi,.js .hero-in>:not(h1),.js .ink,.js .chat>*{opacity:1;transform:none}
   .ph{transform:none}
 }
