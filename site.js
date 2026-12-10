@@ -55,7 +55,7 @@
   let rs = 0; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(skies, 150); });
 
   /* titular: cada palabra en su propia ventana, para subir desde detrás de la línea */
-  { const h1 = $('#h1'); let k = 0; const wrap = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.append(t); else { const w = document.createElement('span'); w.className = 'w'; const wi = document.createElement('span'); wi.className = 'wi'; wi.style.setProperty('--i', k++); wi.textContent = t; w.append(wi); f.append(w); } }); c.replaceWith(f); } else wrap(c); }); }; h1.setAttribute('aria-label', h1.textContent); wrap(h1); }
+  { const h1 = $('#h1'); let k = 0; const wrap = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.append(t); else { const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true'); const wi = document.createElement('span'); wi.className = 'wi'; wi.style.setProperty('--i', k++); wi.textContent = t; w.append(wi); f.append(w); } }); c.replaceWith(f); } else wrap(c); }); }; h1.setAttribute('aria-label', h1.textContent); wrap(h1); }
 
   /* ---------- voces de ejemplo ---------- */
   const V = [
@@ -84,6 +84,11 @@
     if (animate && !reduce) { paper.classList.remove('swap'); void paper.offsetWidth; paper.classList.add('swap'); }
   };
   showPaper(0);
+  // la tarjeta crema se inclina hacia el puntero (máx. 6°, perspectiva 1000 px), solo con mouse
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    paper.addEventListener('pointermove', e => { const r = paper.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; paper.style.transform = `perspective(1000px) rotateY(${(x * 6).toFixed(2)}deg) rotateX(${(-y * 6).toFixed(2)}deg)`; });
+    paper.addEventListener('pointerleave', () => { paper.style.transform = ''; });
+  }
   topics.addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; if (cur) stop(); showPaper(+c.dataset.i, true); });
 
   /* ---------- un solo reproductor para toda la página ---------- */
@@ -218,20 +223,39 @@
   frame();
 
   /* ---------- registro ---------- */
+  const rollPass = n => { $('#pass-no').textContent = String(n).padStart(3, '0'); };
   const rpc = (fn, body) => fetch(`${CFG.url}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: CFG.key, Authorization: `Bearer ${CFG.key}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
     .then(async r => { const j = await r.json().catch(() => null); if (!r.ok) { const e = new Error((j && (j.message || j.hint)) || r.statusText); e.status = r.status; e.code = j && j.code; throw e; } return j; });
   rpc('waitlist_left').then(n => {
     if (typeof n !== 'number') return;
-    const l = $('#left'); l.hidden = false;
+    const l = $('#left');
     l.textContent = n > 0 ? (n === 1 ? 'Queda 1 lugar' : `Quedan ${n} lugares`) : 'Los 100 lugares se llenaron. Te anotamos en la lista.';
-    if (n > 0 && n <= 100) $('#pass-no').textContent = String(101 - n).padStart(3, '0');
+    l.classList.add('on'); // el espacio ya estaba guardado: nada se mueve cuando llega el dato
+    if (n > 0 && n <= 100) rollPass(101 - n);
   }).catch(() => {});
 
   const form = $('#form'), err = $('#err'), go = $('#go'), adult = $('#adult'), goT = go.querySelector('span');
+  // un dato que falta sacude su campo tres veces (feedback exagerado solo cuando importa)
+  const shake = n => { const box = n.closest('.f') || n; if (reduce) return; box.classList.remove('shk'); void box.offsetWidth; box.classList.add('shk'); };
+  const fail = (msg, n) => { err.textContent = msg; shake(n); n.focus(); };
+  // WhatsApp en grupos de 3 (987 654 321) mientras se escribe; el cursor se queda donde estaba
+  const ph = form.phone, phHint = ph.closest('.f').querySelector('small'), PH_HINT = phHint.textContent;
+  ph.addEventListener('input', () => {
+    const v = ph.value; if (v.startsWith('+')) { if (ph.classList.contains('bad') && phoneOk()) setPhoneErr(false); return; }
+    const caret = ph.selectionStart, before = v.slice(0, caret).replace(/\D/g, '').length;
+    const d = v.replace(/\D/g, '').slice(0, 15), out = d.length <= 9 ? d.replace(/(\d{3})(?=\d)/g, '$1 ') : d;
+    if (out !== v) { ph.value = out; let k = 0, pos = 0; while (pos < out.length && k < before) { if (/\d/.test(out[pos])) k++; pos++; } ph.setSelectionRange(pos, pos); }
+    if (ph.classList.contains('bad') && phoneOk()) setPhoneErr(false);
+  });
+  const phoneOk = () => /^(\+?\d{9,15})$/.test(ph.value.replace(/[^\d+]/g, ''));
+  const setPhoneErr = on => { ph.classList.toggle('bad', on); ph.closest('.tel').classList.toggle('bad', on); phHint.classList.toggle('bad', on); phHint.textContent = on ? 'Son 9 dígitos, por ejemplo 987 654 321.' : PH_HINT; };
+  // se revisa al salir del campo, nunca mientras se escribe por primera vez
+  ph.addEventListener('blur', () => { if (ph.value.trim()) setPhoneErr(!phoneOk()); });
   adult.addEventListener('click', () => adult.setAttribute('aria-checked', adult.getAttribute('aria-checked') !== 'true'));
   const shareText = invite => `Te mando una botella. Botella es una app para conversar por voz con gente que comparte tus gustos. Entra aquí: ${location.origin}/${invite ? '?de=' + invite : ''}`;
-  const show = r => {
-    form.hidden = true; $('.sheet-head').hidden = true; $('#done').hidden = false;
+  const show = (r, anim) => {
+    form.hidden = true; $('.sheet-head').hidden = true; const done = $('#done'); done.hidden = false;
+    if (anim && !reduce) { done.classList.remove('in'); void done.offsetWidth; done.classList.add('in'); }
     const first = (r.name || '').split(' ')[0];
     if (r.granted) {
       $('#done-eye').textContent = 'Tu lugar está guardado';
@@ -253,18 +277,18 @@
   form.addEventListener('submit', async e => {
     e.preventDefault(); err.textContent = '';
     const f = new FormData(form), name = String(f.get('name') || '').trim(), phone = String(f.get('phone') || '').replace(/[^\d+]/g, '');
-    if (!name) { err.textContent = 'Escribe tu nombre o apodo.'; return form.name.focus(); }
-    if (!/^(\+?\d{9,15})$/.test(phone)) { err.textContent = 'Revisa tu número de WhatsApp. Son 9 dígitos, por ejemplo 987 654 321.'; return form.phone.focus(); }
-    if (adult.getAttribute('aria-checked') !== 'true') { err.textContent = 'Confirma que tienes 18 años o más para continuar.'; return adult.focus(); }
-    go.disabled = true; goT.textContent = 'Guardando tu lugar…';
+    if (!name) return fail('Escribe tu nombre o apodo.', form.name);
+    if (!/^(\+?\d{9,15})$/.test(phone)) { setPhoneErr(true); return fail('Revisa tu número de WhatsApp. Son 9 dígitos, por ejemplo 987 654 321.', ph); }
+    if (adult.getAttribute('aria-checked') !== 'true') return fail('Confirma que tienes 18 años o más para continuar.', adult);
+    go.disabled = true; go.classList.add('busy'); go.setAttribute('aria-busy', 'true'); goT.textContent = 'Guardando tu lugar';
     try {
       const r = await rpc('join_waitlist', { p_name: name, p_phone: phone, p_district: f.get('district') || null, p_ref: store.get('ref') || null, p_source: source || null });
-      store.set('result', r); show(r);
+      store.set('result', r); show(r, true);
     } catch (x) {
-      if (x.code === 'PGRST202' || x.status === 404) show({ granted: true, name, link: `${CFG.app}/?c=${CFG.code}`, code: CFG.code, invite: null });
+      if (x.code === 'PGRST202' || x.status === 404) show({ granted: true, name, link: `${CFG.app}/?c=${CFG.code}`, code: CFG.code, invite: null }, true);
       else if (/phone/.test(x.message)) err.textContent = 'Revisa tu número de WhatsApp.';
       else err.textContent = 'No pudimos guardar tu lugar. Revisa tu conexión e intenta otra vez.';
-    } finally { go.disabled = false; goT.textContent = 'Quiero mi botella'; }
+    } finally { go.disabled = false; go.classList.remove('busy'); go.removeAttribute('aria-busy'); goT.textContent = 'Quiero mi botella'; }
     $('#entrar').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   });
 })();

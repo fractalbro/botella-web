@@ -48,7 +48,7 @@ h3{font-weight:500;font-size:17px;letter-spacing:-.015em;margin:0}
 
 /* ---------- botones: los de la app ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;font-weight:500;font-size:17px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;user-select:none;transition:transform .12s var(--in),background-color .15s,box-shadow .15s,color .15s}
-.btn:active{transform:scale(.97)}
+.btn:active{transform:scale(1.02,.94)}
 .btn-a{background:var(--a);color:var(--on-a);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px -12px rgba(0,0,0,.8)}
 .btn-a:hover{background:#8FE0D2}
 .btn-2{background:rgba(244,239,231,.07);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line-2)}
@@ -104,6 +104,8 @@ h3{font-weight:500;font-size:17px;letter-spacing:-.015em;margin:0}
 .chip{height:40px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-2);background:rgba(5,18,31,.35);font-size:15px;color:var(--fg-2);display:inline-flex;align-items:center;gap:8px;transition:background-color .15s,color .15s,box-shadow .15s,transform .1s var(--in)}
 .chip:hover{color:var(--fg)}
 .chip:active{transform:scale(1.04,.92)}
+.paper{transition:transform .3s var(--in)}
+.paper:hover{transition-duration:.1s}
 .chip[aria-selected="true"]{background:var(--fg);color:var(--bg);box-shadow:none}
 .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .open-card{margin-top:24px;display:grid;gap:12px}
@@ -189,7 +191,9 @@ h3{font-weight:500;font-size:17px;letter-spacing:-.015em;margin:0}
 .sheet{background:var(--s2);border-radius:28px;padding:32px 20px 24px;box-shadow:inset 0 0 0 1px var(--line),var(--sh);margin:0 calc(-1 * var(--pad) + 8px)}
 .pass{margin:0 0 16px;font-size:15px;color:var(--fg-2);font-variant-numeric:tabular-nums}
 .pass b{color:var(--fg);font-weight:500}
-.left{display:inline-flex;align-items:center;gap:8px;margin:20px 0 0;font-size:15px;color:var(--fg-2)}
+.left{display:flex;align-items:center;gap:8px;margin:20px 0 0;min-height:24px;font-size:15px;color:var(--fg-2);opacity:0;transition:opacity .3s var(--in)}
+.left.on{opacity:1}
+.left:empty::before{display:none}
 .left::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--a)}
 .form{display:grid;gap:20px;margin-top:28px}
 .f{display:grid;gap:8px}
@@ -211,11 +215,26 @@ h3{font-weight:500;font-size:17px;letter-spacing:-.015em;margin:0}
 .check[aria-checked="true"] svg{stroke-dashoffset:0}
 .err{margin:0;color:var(--danger);font-size:15px;font-weight:500}
 .err:empty{display:none}
+.f small.bad{color:var(--danger)}
+.tel.bad{box-shadow:inset 0 0 0 1.5px var(--danger)}
+/* guardando: el texto se queda, un anillo gira al lado (lineal, solo en el indicador) */
+.btn.busy span::after{content:"";display:inline-block;width:14px;height:14px;margin-left:10px;vertical-align:-2px;border-radius:50%;border:2px solid rgba(4,18,28,.25);border-top-color:var(--on-a);animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .shk{animation:shk .32s cubic-bezier(.36,.07,.19,.97) both}
 @keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .done-ph{height:200px;border-radius:20px;overflow:hidden;margin:0 0 24px;box-shadow:inset 0 0 0 1px var(--line)}
 .done-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;display:block}
 .done .pass{margin-bottom:12px}
+.done .d-lg{color:var(--fg);font-weight:500}
+/* final en alto: tu botella sale al mar (la foto se abre desde abajo) y luego el texto, en cascada */
+.done.in .done-ph{animation:launch .9s var(--in) both}
+.done.in .done-ph img{animation:drift 1.6s var(--in) both}
+.done.in>:not(.done-ph){animation:rise .5s var(--in) both}
+.done.in>:nth-child(2){animation-delay:.25s}.done.in>:nth-child(3){animation-delay:.3s}.done.in>:nth-child(4){animation-delay:.35s}.done.in>:nth-child(5){animation-delay:.4s}.done.in>:nth-child(6){animation-delay:.45s}
+@keyframes launch{from{clip-path:inset(100% 0 0 0 round 20px)}to{clip-path:inset(0 0 0 0 round 20px)}}
+@keyframes drift{from{transform:scale(1.12) translateY(12px)}to{transform:none}}
+/* preguntas: la respuesta entra 200 ms; al cerrar desaparece al instante (cerrar más rápido que abrir) */
+details[open] p{animation:rise .2s var(--in)}
 #done-access{margin-top:28px}
 .code{margin:16px 0 0;text-align:center;color:var(--fg-2);font-size:14px}
 .code b{color:var(--fg);font-weight:500}
@@ -262,7 +281,8 @@ details p{margin:-8px 0 24px;color:var(--fg-2);max-width:56ch}
 /* titular de portada: palabra por palabra, cada una sube desde detrás de su propia línea (45 ms entre palabras) */
 .d-xl .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
 .d-xl .wi{display:inline-block}
-.js .d-xl .wi{transform:translateY(108%);animation:word .8s var(--in) forwards;animation-delay:calc(var(--i) * 45ms + 120ms)}
+.d-xl .wi{transform-origin:0 100%}
+.js .d-xl .wi{transform:translateY(110%) rotate(6deg);animation:word .62s var(--in) forwards;animation-delay:calc(var(--i) * 45ms + 120ms)}
 @keyframes word{to{transform:none}}
 .js .hero-in>:not(h1){opacity:0;animation:rise .6s var(--in) forwards;animation-delay:var(--d,.5s)}
 .js .hero-in .lead{--d:.46s}.js .hero-in .ctas{--d:.58s}
@@ -275,8 +295,8 @@ details p{margin:-8px 0 24px;color:var(--fg-2);max-width:56ch}
 .stages li.on{animation:chip-pop .3s cubic-bezier(.34,1.56,.64,1)}
 @keyframes chip-pop{40%{transform:scale(1.06)}}
 /* cifra que rueda una vez, como el cuentakilómetros de la app */
-.odo{display:inline-block;height:1em;line-height:1;overflow:hidden}
-.odo>span{display:block;transition:transform 1.4s var(--in)}
+.odo{display:inline-block;height:1em;line-height:1;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
+.odo>span{display:block;transition:transform .9s var(--in)}
 .odo i{display:block;height:1em;font-style:normal;text-align:center}
 
 @media (max-height:620px) and (max-width:599px){
