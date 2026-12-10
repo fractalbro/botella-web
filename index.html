@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-PE" class="gl">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -22,89 +22,86 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap">
+<link rel="preload" as="image" href="/img/hero.jpg" fetchpriority="high">
 <link rel="stylesheet" href="/site.css">
-<script type="importmap">{"imports":{"three":"/3d/lib/three.module.min.js","three/addons/":"/3d/lib/jsm/"}}</script>
-<link rel="modulepreload" href="/3d/lib/three.core.min.js">
 </head>
 <body>
 
 <header class="bar" id="bar">
-  <a href="#top" class="wm" aria-label="Botella, inicio">botella</a>
+  <a href="#top" class="wm" aria-label="Botella, inicio"><svg class="wm-i" viewBox="16 8 32 50" aria-hidden="true"><path d="M27 10h10M28 10v9c0 3.5-9 6.5-9 14.5v17A5.5 5.5 0 0 0 24.5 56h15a5.5 5.5 0 0 0 5.5-5.5v-17c0-8-9-11-9-14.5v-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 43v-3M28.5 46v-9M32 48v-13M35.5 45v-7M39 42v-1.5" stroke="#7FD8C9" stroke-width="3" stroke-linecap="round"/></svg>botella</a>
   <a href="#entrar" class="bar-cta">Quiero probarla</a>
 </header>
 
 <main id="top">
 
-  <!-- Historia 3D (mezcla Sueño + Faro): un solo mar detrás de cuatro capítulos -->
+  <!-- Historia: un solo mar de noche, en fotos reales, detrás de cuatro capítulos -->
   <div class="story" id="story">
-  <canvas class="gl" id="gl" aria-hidden="true"></canvas><div class="gl-scrim" aria-hidden="true"></div>
-  <section class="hero ch" aria-labelledby="h1">
-    <svg class="sky" id="sky" aria-hidden="true"></svg>
-    <div class="hero-bottle" aria-hidden="true"><div class="drift-b" id="drift-b"><div class="bob" id="hero-bottle"></div></div></div>
-    <div class="hero-in wrap">
-      <h1 id="h1" class="d-xl">Conversa por voz con gente que comparte tus gustos.</h1>
-      <p class="lead">Botella es una app para conversar por voz. Eliges tus temas, como cine o fútbol, escuchas lo que preguntan otras personas y les respondes con tu voz.</p>
-      <div class="ctas">
-        <a class="btn btn-a" href="#entrar">Quiero mi botella</a>
-        <button class="btn btn-2" type="button" data-play="majo"><span class="ico" data-ico="play"></span><span class="listen-t">Escuchar un audio</span></button>
-      </div>
+    <div class="scene" aria-hidden="true">
+      <img class="ph on" data-ph="0" src="/img/hero.jpg" alt="" width="864" height="1536" fetchpriority="high">
+      <img class="ph" data-ph="1" src="/img/abrir.jpg" alt="" width="864" height="1536" loading="lazy">
+      <img class="ph" data-ph="2" src="/img/lanzada.jpg" alt="" width="864" height="1536" loading="lazy">
+      <img class="ph" data-ph="3" src="/img/noche.jpg" alt="" width="864" height="1536" loading="lazy">
     </div>
-  </section>
 
-  <!-- Abrir una botella -->
-  <section class="sec open ch" id="voces" aria-labelledby="h-open">
-    <div class="wrap open-in">
-      <div class="open-copy">
-        <h2 id="h-open" class="d-lg">Ábrela. Alguien te habla.</h2>
-        <p class="note">Estas son voces de ejemplo. Las de verdad te esperan adentro.</p>
-        <div class="topics" role="tablist" aria-label="Elige una botella" id="topics"></div>
+    <section class="hero ch" data-ph="0" aria-labelledby="h1">
+      <div class="wrap hero-in">
+        <h1 id="h1" class="d-xl"><b>Conversa por voz</b> con gente que comparte tus gustos.</h1>
+        <p class="lead">Botella es una app de audios. Tú eliges tus temas, como cine o fútbol, escuchas lo que preguntan otras personas y les respondes hablando.</p>
+        <div class="ctas">
+          <a class="btn btn-a" href="#entrar">Quiero mi botella</a>
+          <button class="btn btn-q" type="button" data-play="majo"><span class="ico" data-ico="play"></span><span class="listen-t">Escuchar un audio</span></button>
+        </div>
       </div>
-      <div class="open-card">
-        <div class="pop" id="pop" aria-hidden="true"></div>
-        <article class="paper" id="paper" aria-live="polite">
-          <p class="paper-m" id="paper-m">Pregunta de alguien que ama la música</p>
-          <p class="paper-q" id="paper-q">¿Qué harías un domingo si nadie en esta ciudad te conociera?</p>
-          <button class="player" type="button" id="player" aria-label="Escuchar esta botella">
-            <span class="pb"><span class="ico" data-ico="play"></span></span>
-            <span class="wv" id="paper-wv"></span>
-            <span class="t" id="paper-t">0:14</span>
-          </button>
-        </article>
-        <a class="btn btn-a btn-full" href="#entrar"><span class="ico" data-ico="mic"></span>Responder con mi voz</a>
+    </section>
+
+    <section class="sec open ch" id="voces" data-ph="1" aria-labelledby="h-open">
+      <div class="wrap open-in">
+        <div class="open-copy">
+          <h2 id="h-open" class="d-lg"><b>Ábrela.</b> Alguien te habla.</h2>
+          <p class="note">Estas son voces de ejemplo. Las de verdad te esperan adentro.</p>
+          <div class="topics" role="tablist" aria-label="Elige una botella" id="topics"></div>
+        </div>
+        <div class="open-card">
+          <article class="paper" id="paper" aria-live="polite">
+            <p class="paper-m" id="paper-m">Pregunta de alguien que ama la música</p>
+            <p class="paper-q" id="paper-q">¿Qué harías un domingo si nadie en esta ciudad te conociera?</p>
+            <button class="player" type="button" id="player" aria-label="Escuchar esta botella">
+              <span class="pb"><span class="ico" data-ico="play"></span></span>
+              <span class="wv" id="paper-wv"></span>
+              <span class="t" id="paper-t">0:14</span>
+            </button>
+          </article>
+          <a class="btn btn-2 btn-full" href="#entrar"><span class="ico" data-ico="mic"></span>Responder con mi voz</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- La luz encuentra tu botella (8 + 4) -->
-  <section class="sec reach ch" aria-labelledby="h-reach">
-    <div class="wrap">
-      <h2 id="h-reach" class="d-lg">La luz encuentra tu botella.</h2>
-      <p class="sec-p">Y tu botella sigue navegando: si hace falta, llega a más personas con tus gustos hasta que alguien te responde. Esas personas saben qué temas te gustan, nunca en qué distrito vives.</p>
-    </div>
-  </section>
+    <section class="sec reach ch" data-ph="2" aria-labelledby="h-reach">
+      <div class="wrap">
+        <h2 id="h-reach" class="d-lg"><b>Tu pregunta viaja</b> hasta que alguien responde.</h2>
+        <p class="sec-p">Botella la lleva a personas con tus gustos y, si hace falta, a más y más gente. Quien la recibe sabe qué temas te gustan, nunca dónde vives.</p>
+      </div>
+    </section>
 
-  <!-- La marea de las 21:00 -->
-  <section class="sec ch ch-tide" aria-labelledby="h-tide">
-    <div class="wrap">
-      <h2 id="h-tide" class="d-lg">A las 21:00 sube la marea.</h2>
-      <p class="sec-p">Cada noche llegan las botellas más escuchadas del día, y tú recibes una botella más para lanzar. Buen momento para ponerte audífonos.</p>
-      <div class="ctas"><a class="btn btn-a" href="#entrar">Quiero mi botella</a></div>
-    </div>
-  </section>
+    <section class="sec ch ch-tide" data-ph="3" aria-labelledby="h-tide">
+      <div class="wrap">
+        <h2 id="h-tide" class="d-lg"><b>A las 21:00</b> sube la marea.</h2>
+        <p class="sec-p">Cada noche llegan los audios más escuchados del día y tú recibes una botella extra para lanzar. Es un buen momento para ponerte audífonos.</p>
+      </div>
+    </section>
   </div>
 
   <!-- Anillo de voz -->
   <section class="sec ring-sec" id="voz" aria-labelledby="h-voz">
     <div class="wrap ring-in">
-      <h2 id="h-voz" class="d-lg">Una voz dice más que mil fotos.</h2>
+      <h2 id="h-voz" class="d-lg"><b>Una voz dice más</b> que mil fotos.</h2>
       <div class="ring-wrap">
-        <span class="sonar" aria-hidden="true"></span><span class="sonar s2" aria-hidden="true"></span>
         <svg class="ring" id="ring" viewBox="-160 -160 320 320" aria-hidden="true"></svg>
         <button class="ring-play" type="button" data-play="leo" aria-label="Escuchar una voz de verdad"><span class="ico" data-ico="play"></span></button>
       </div>
-      <p class="ring-cap" id="ring-cap">Escucha una botella de verdad · 0:13</p>
-      <p class="sec-p">En una voz se nota cómo hablas, de qué te ríes y qué te importa. Por eso en Botella todo empieza así.</p>
+      <p class="ring-cap" id="ring-cap">Escucha una botella · 0:13</p>
+      <p class="sec-p">Quien te escucha nota cómo hablas, de qué te ríes y qué te importa. Por eso en Botella todo empieza con un audio.</p>
     </div>
   </section>
 
@@ -112,29 +109,28 @@
   <section class="sec chat-sec" id="como" aria-labelledby="h-chat">
     <div class="wrap chat-in">
       <div>
-        <h2 id="h-chat" class="d-lg">Primero se escuchan. Después, si los dos quieren, se conocen.</h2>
-        <p class="sec-p">Cada paso se abre cuando los dos ponen su llave. Nadie ve tu cara ni tu nombre antes.</p>
+        <h2 id="h-chat" class="d-lg"><b>Primero se escuchan.</b> Después, si los dos quieren, se conocen.</h2>
+        <p class="sec-p">Cada paso se abre solo cuando las dos personas ponen su llave. Antes de eso, nadie conoce tu nombre.</p>
         <ol class="stages" id="stages" aria-label="Pasos de una conversación">
           <li class="on">Voces</li><li>Nombres</li><li>Llamada</li><li>Plan</li>
         </ol>
       </div>
       <div class="chat" id="chat" aria-hidden="true">
-        <div class="bub them"><span class="pb"><span class="ico" data-ico="play"></span></span><span class="wv" data-seed="3"></span><span class="t">0:14</span></div>
+        <div class="bub them" style="--c:#8E8CFF"><span class="pb"><span class="ico" data-ico="play"></span></span><span class="wv" data-seed="3"></span><span class="t">0:14</span></div>
         <div class="bub me"><span class="pb"><span class="ico" data-ico="play"></span></span><span class="wv" data-seed="8"></span><span class="t">0:22</span></div>
-        <div class="bub them"><span class="pb"><span class="ico" data-ico="play"></span></span><span class="wv" data-seed="13"></span><span class="t">0:31</span></div>
-        <div class="key-row"><span class="key-pill"><span class="ico" data-ico="key"></span>Puso su llave. Falta la tuya.</span></div>
+        <div class="bub them" style="--c:#8E8CFF"><span class="pb"><span class="ico" data-ico="play"></span></span><span class="wv" data-seed="13"></span><span class="t">0:31</span></div>
+        <div class="key-row"><span class="key-pill"><span class="ico" data-ico="key"></span>La otra persona ya puso su llave</span></div>
       </div>
     </div>
   </section>
 
-
   <!-- Rituales -->
   <section class="sec rituals" aria-labelledby="h-rit">
     <div class="wrap">
-      <h2 id="h-rit" class="d-lg">Pequeños rituales para conversaciones grandes.</h2>
+      <h2 id="h-rit" class="d-lg"><b>Pequeños rituales</b> para conversaciones grandes.</h2>
       <ul class="rit">
         <li><span class="rit-i" data-ico="plus"></span><div><h3>Responder te regala otra botella</h3><p>Mientras más escuchas, más te escuchan.</p></div></li>
-        <li><span class="rit-i" data-ico="seal"></span><div><h3>Una botella de regalo</h3><p>Cuando una conversación te alegra el día, puedes mandarle a esa persona una botella de regalo.</p></div></li>
+        <li><span class="rit-i" data-ico="gift"></span><div><h3>Una botella de regalo</h3><p>Cuando una conversación te alegra el día, puedes mandarle a esa persona una botella de regalo.</p></div></li>
         <li><span class="rit-i" data-ico="pin"></span><div><h3>Del audio al café</h3><p>Si la conversación da para más, propón un plan en un lugar público.</p></div></li>
       </ul>
     </div>
@@ -145,7 +141,7 @@
     <div class="wrap">
       <h2 id="h-off" class="d-lg off-h">Aquí no hay</h2>
       <ul class="strike">
-        <li><s>fotos de perfil</s></li><li><s>likes</s></li><li><s>seguidores</s></li><li><s>deslizar a la izquierda</s></li><li><s>filtros de belleza</s></li>
+        <li><s>likes</s></li><li><s>seguidores</s></li><li><s>deslizar a la izquierda</s></li><li><s>filtros de belleza</s></li>
       </ul>
       <p class="off-yes">Hay una voz, una pregunta y <b>tiempo</b> para escuchar.</p>
     </div>
@@ -154,11 +150,11 @@
   <!-- Seguridad -->
   <section class="sec calm" aria-labelledby="h-calm">
     <div class="wrap">
-      <h2 id="h-calm" class="d-lg">Aquí se cuida la conversación.</h2>
+      <h2 id="h-calm" class="d-lg"><b>Aquí se cuida</b> la conversación.</h2>
       <div class="calm-grid">
-        <div><span class="rit-i" data-ico="lock"></span><h3>Anónimo hasta que quieras</h3><p>Tu correo, tu número y tu distrito nunca se muestran. Tu nombre y tu foto, solo cuando tú quieras.</p></div>
+        <div><span class="rit-i" data-ico="lock"></span><h3>Privado desde el inicio</h3><p>Tu correo, tu número y tu distrito nunca se muestran. Tu nombre aparece solo si los dos deciden compartirlo.</p></div>
         <div><span class="rit-i" data-ico="adult"></span><h3>Solo mayores de 18</h3><p>Un espacio de personas adultas que quieren conversar.</p></div>
-        <div><span class="rit-i" data-ico="flag"></span><h3>Reportar es un toque</h3><p>Una botella con dos reportes se apaga sola. Revisamos cada caso.</p></div>
+        <div><span class="rit-i" data-ico="flag"></span><h3>Reportar toma un segundo</h3><p>Una botella con dos reportes se apaga sola, y el equipo de Botella revisa cada caso.</p></div>
       </div>
     </div>
   </section>
@@ -168,9 +164,9 @@
     <div class="wrap">
       <div class="sheet">
         <div class="sheet-head">
-          <p class="pass">Lugar <b id="pass-no">001</b> de 100 · Lima</p>
-          <h2 id="h-join" class="d-lg">Te guardamos un lugar.</h2>
-          <p class="sec-p">No buscamos a todos. Buscamos a 100 personas en Lima con ganas de conversar. Deja tus datos y recibe al toque tu acceso. Es gratis y se abre en el navegador de tu celular.</p>
+          <p class="pass">Lugar <b id="pass-no">001</b> de 100</p>
+          <h2 id="h-join" class="d-lg"><b>Te guardamos</b> un lugar.</h2>
+          <p class="sec-p">No buscamos a todo el mundo. Buscamos a 100 personas con ganas de conversar. Deja tus datos y recibe tu acceso en el momento. Botella es gratis y se abre en el navegador de tu celular.</p>
           <p class="left" id="left" hidden></p>
         </div>
 
@@ -190,7 +186,7 @@
         </form>
 
         <div class="done" id="done" hidden aria-live="polite">
-          <canvas class="gl-done" id="gl-done" aria-hidden="true"></canvas>
+          <div class="done-ph" aria-hidden="true"><img src="/img/lanzada.jpg" alt="" width="864" height="1536" loading="lazy"></div>
           <p class="pass" id="done-eye">Listo</p>
           <h3 class="d-lg" id="done-h"></h3>
           <p class="sec-p" id="done-p"></p>
@@ -217,31 +213,30 @@
     <div class="wrap">
       <h2 id="h-faq" class="d-lg">Preguntas</h2>
       <details><summary>¿Cuesta algo?</summary><p>No. Hoy todo en Botella es gratis.</p></details>
-      <details><summary>¿Quién escucha mi voz?</summary><p>Personas que eligieron tus mismos temas. Nadie ve tu nombre ni tu foto hasta que los dos decidan compartirlos.</p></details>
-      <details><summary>¿Las voces son de personas reales?</summary><p>Sí. Dentro de la app, cada voz es de una persona. Los audios de esta página son ejemplos que hicimos para que escuches cómo se siente.</p></details>
-      <details><summary>¿Es para ligar?</summary><p>Es para conversar con gente nueva sobre lo que te gusta. Si un día quieren conocerse, lo deciden los dos.</p></details>
+      <details><summary>¿Quién escucha mi voz?</summary><p>Personas que eligieron tus mismos temas. Nadie ve tu nombre hasta que los dos deciden compartirlo.</p></details>
+      <details><summary>¿Las voces son de personas reales?</summary><p>Sí. Dentro de la app, cada voz es de una persona y nunca se modifica. Los audios de esta página son ejemplos que hicimos para que escuches cómo se siente.</p></details>
+      <details><summary>¿Es para ligar?</summary><p>Botella es para conversar con gente nueva sobre lo que te gusta. Si un día quieren conocerse, lo deciden los dos.</p></details>
       <details><summary>¿Puedo dejar una conversación?</summary><p>Sí, cuando quieras y sin dar explicaciones. También puedes bloquear o reportar a alguien con un toque.</p></details>
       <details><summary>¿Tengo que descargar algo?</summary><p>No. Botella se abre en el navegador de tu celular. Si quieres, la agregas a tu pantalla de inicio y queda como una app.</p></details>
-      <details><summary>¿Dónde funciona?</summary><p>Por ahora, en Lima. La idea es llegar a muchas ciudades más.</p></details>
+      <details><summary>¿Dónde funciona?</summary><p>Empezamos con un grupo pequeño de personas. La idea es llegar a muchas ciudades más.</p></details>
     </div>
   </section>
 
   <!-- Por qué -->
   <section class="sec why" id="por-que" aria-labelledby="h-why">
     <svg class="sky sky-low" id="sky2" aria-hidden="true"></svg>
-    <canvas class="gl-why" id="gl-why" aria-hidden="true"></canvas>
     <svg class="const" id="const" viewBox="0 0 400 220" aria-hidden="true"></svg>
     <div class="wrap why-in">
-      <h2 id="h-why" class="d-lg">Si tantos se sienten solos, nadie está tan solo como cree.</h2>
+      <h2 id="h-why" class="d-lg"><b>Si tantos se sienten solos,</b> nadie está tan solo como cree.</h2>
       <div class="why-grid">
         <figure class="stat">
-          <p class="stat-n">1<small>de cada</small><span id="six">6</span></p>
+          <p class="stat-n"><span>1</span><small>de cada</small><span class="odo" id="six" aria-label="6">6</span></p>
           <figcaption>personas en el mundo se siente sola. <a href="https://www.who.int/es/news-room/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death" target="_blank" rel="noopener">OMS, 2025</a></figcaption>
         </figure>
         <div class="prose">
           <p>Tenemos más contactos que nunca y menos conversaciones de verdad. Creemos que eso se arregla con algo muy simple: escuchar a alguien.</p>
-          <p>Por eso en Botella todo empieza hablando, y vales por lo que dices y por cómo lo cuentas, no por cómo te ves.</p>
-          <p class="big">Queremos que en Lima vuelva a ser normal conversar con alguien nuevo.</p>
+          <p>Por eso en Botella todo empieza hablando, y cada persona vale por lo que dice y por cómo lo cuenta, no por cómo se ve.</p>
+          <p class="big">Queremos que vuelva a ser normal conversar con alguien nuevo.</p>
           <a class="btn btn-a" href="#entrar">Lanza la primera</a>
         </div>
       </div>
@@ -253,15 +248,12 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <span class="wm">botella</span>
-    <p>Hecho en Lima, 2026. Botella no es un servicio de ayuda profesional. Si estás pasando por un momento difícil, llama gratis a la Línea 113, opción 5.</p>
+    <p>Botella no es un servicio de ayuda profesional. Si estás pasando por un momento difícil, llama gratis a la Línea 113, opción 5.</p>
   </div>
 </footer>
 
 <audio id="au" preload="none"></audio>
-<script nomodule>document.documentElement.classList.remove("gl")</script>
 <script src="/config.js"></script>
 <script src="/site.js"></script>
-<script type="module" src="/3d/home.js"></script>
-<script type="module">addEventListener("load", () => import("/3d/cierre.js"), { once: true });</script>
 </body>
 </html>
