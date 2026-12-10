@@ -60,16 +60,16 @@
         <div class="open-copy">
           <h2 id="h-open" class="d-lg"><b>Ábrela.</b> Alguien te habla.</h2>
           <p class="note">Estas son voces de ejemplo. Las de verdad te esperan adentro.</p>
-          <div class="topics" role="tablist" aria-label="Elige una botella" id="topics"></div>
+          <div class="topics" role="group" aria-label="Elige una botella" id="topics"></div>
         </div>
         <div class="open-card">
           <article class="paper" id="paper" aria-live="polite">
             <p class="paper-m" id="paper-m">Pregunta de alguien que ama la música</p>
             <p class="paper-q" id="paper-q">¿Qué harías un domingo si nadie en esta ciudad te conociera?</p>
-            <button class="player" type="button" id="player" aria-label="Escuchar esta botella">
+            <button class="player" type="button" id="player"><span class="sr" id="player-l">Escuchar esta botella</span>
               <span class="pb"><span class="ico" data-ico="play"></span></span>
               <span class="wv" id="paper-wv"></span>
-              <span class="t" id="paper-t">0:14</span>
+              <span class="t" id="paper-t" aria-hidden="true">0:14</span>
             </button>
           </article>
           <a class="btn btn-2 btn-full" href="#entrar"><span class="ico" data-ico="mic"></span>Responder con mi voz</a>
@@ -182,14 +182,14 @@
             <small>Nadie lo ve. Nos ayuda a abrir Botella en más zonas.</small>
           </label>
           <button type="button" class="check" role="checkbox" aria-checked="false" id="adult"><span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Tengo 18 años o más</span></button>
-          <p class="err" id="err" role="alert" aria-live="assertive"></p>
+          <p class="err" id="err" role="alert"></p>
           <button class="btn btn-a btn-full" type="submit" id="go"><span>Quiero mi botella</span></button>
         </form>
 
-        <div class="done" id="done" hidden aria-live="polite">
+        <div class="done" id="done" hidden>
           <div class="done-ph" aria-hidden="true"><img src="/img/lanzada.jpg" alt="" width="864" height="1536" loading="lazy"></div>
           <p class="pass" id="done-eye">Listo</p>
-          <h3 class="d-lg" id="done-h"></h3>
+          <h3 class="d-lg" id="done-h" tabindex="-1"></h3>
           <p class="sec-p" id="done-p"></p>
           <div id="done-access">
             <a class="btn btn-a btn-full" id="open" href="https://botella-app.vercel.app/?c=BOTELLA-01">Abrir Botella</a>
@@ -231,7 +231,7 @@
       <h2 id="h-why" class="d-lg"><b>Si tantos se sienten solos,</b> nadie está tan solo como cree.</h2>
       <div class="why-grid">
         <figure class="stat">
-          <p class="stat-n"><span>1</span><small>de cada</small><span class="odo" id="six" aria-label="6">6</span></p>
+          <p class="stat-n"><span>1</span><small>de cada</small><span class="odo" id="six" role="img" aria-label="6">6</span></p>
           <figcaption>personas en el mundo se siente sola. <a href="https://www.who.int/es/news-room/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death" target="_blank" rel="noopener">OMS, 2025</a></figcaption>
         </figure>
         <div class="prose">

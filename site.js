@@ -71,7 +71,7 @@
 
   let sel = 0;
   const topics = $('#topics'), paper = $('#paper');
-  topics.innerHTML = V.map((v, i) => `<button class="chip" role="tab" type="button" aria-selected="${i === 0}" data-i="${i}"><span class="dot" style="--c:${v.c}"></span>${v.chip}</button>`).join('');
+  topics.innerHTML = V.map((v, i) => `<button class="chip" type="button" aria-pressed="${i === 0}" data-i="${i}"><span class="dot" style="--c:${v.c}"></span>${v.chip}</button>`).join('');
   const showPaper = (i, animate) => {
     sel = i; const v = V[i];
     paper.style.setProperty('--c', v.c);
@@ -79,8 +79,8 @@
     $('#paper-q').textContent = v.q;
     $('#paper-wv').innerHTML = bars(v.pk);
     $('#paper-t').textContent = fmt(v.secs);
-    $('#player').setAttribute('aria-label', `Escuchar: ${v.q}`);
-    topics.querySelectorAll('.chip').forEach((c, k) => c.setAttribute('aria-selected', k === i));
+    $('#player-l').textContent = `Escuchar: ${v.q} (${fmt(v.secs)})`;
+    topics.querySelectorAll('.chip').forEach((c, k) => c.setAttribute('aria-pressed', k === i));
     if (animate && !reduce) { paper.classList.remove('swap'); void paper.offsetWidth; paper.classList.add('swap'); }
   };
   showPaper(0);
@@ -109,7 +109,7 @@
   const RING_CAP = 'Escucha una botella · 0:13';
   const stop = () => {
     au.pause();
-    setIcon($('#player .ico'), 'play'); $('#player').classList.remove('playing'); $$('#paper-wv i').forEach(b => b.classList.remove('p')); $('#paper-t').textContent = fmt(V[sel].secs);
+    setIcon($('#player .ico'), 'play'); $('#player').classList.remove('playing'); $('#player-l').textContent = `Escuchar: ${V[sel].q} (${fmt(V[sel].secs)})`; $$('#paper-wv i').forEach(b => b.classList.remove('p')); $('#paper-t').textContent = fmt(V[sel].secs);
     setIcon(heroBtn.querySelector('.ico'), 'play'); heroBtn.classList.remove('on'); heroBtn.querySelector('.listen-t').textContent = 'Escuchar un audio';
     setIcon(ringBtn.querySelector('.ico'), 'play'); ringBtn.classList.remove('live'); ringBtn.setAttribute('aria-label', 'Escuchar una voz de verdad'); $('#ring-cap').textContent = RING_CAP;
     lines.forEach((l, i) => { setLen(l, base[i]); l.classList.remove('lit'); });
@@ -121,7 +121,7 @@
     analyser(); if (actx && actx.state === 'suspended') actx.resume();
     cur = id; from = src; au.src = `/v/${id}-say.mp3`; au.currentTime = 0;
     au.play().catch(() => stop());
-    if (src === 'paper') { setIcon($('#player .ico'), 'pause'); $('#player').classList.add('playing'); }
+    if (src === 'paper') { setIcon($('#player .ico'), 'pause'); $('#player').classList.add('playing'); $('#player-l').textContent = 'Pausar'; }
     if (src === 'hero') { setIcon(heroBtn.querySelector('.ico'), 'pause'); heroBtn.classList.add('on'); heroBtn.querySelector('.listen-t').textContent = 'Escuchando…'; }
     if (src === 'ring') { setIcon(ringBtn.querySelector('.ico'), 'pause'); ringBtn.classList.add('live'); ringBtn.setAttribute('aria-label', 'Pausar'); ringLoop(); }
   };
@@ -238,7 +238,9 @@
   const form = $('#form'), err = $('#err'), go = $('#go'), adult = $('#adult'), goT = go.querySelector('span');
   // un dato que falta sacude su campo tres veces (feedback exagerado solo cuando importa)
   const shake = n => { const box = n.closest('.f') || n; if (reduce) return; box.classList.remove('shk'); void box.offsetWidth; box.classList.add('shk'); };
-  const fail = (msg, n) => { err.textContent = msg; shake(n); n.focus(); };
+  // El campo con el problema queda marcado (aria-invalid) y describe el error, así el lector lo lee al llegar al campo.
+  const fail = (msg, n) => { err.textContent = msg; n.setAttribute('aria-invalid', 'true'); n.setAttribute('aria-describedby', 'err'); shake(n); n.focus(); };
+  form.addEventListener('input', e => { const n = e.target; if (n.getAttribute('aria-invalid')) { n.removeAttribute('aria-invalid'); n.removeAttribute('aria-describedby'); } });
   // WhatsApp en grupos de 3 (987 654 321) mientras se escribe; el cursor se queda donde estaba
   const ph = form.phone, phHint = ph.closest('.f').querySelector('small'), PH_HINT = phHint.textContent;
   ph.addEventListener('input', () => {
@@ -252,11 +254,12 @@
   const setPhoneErr = on => { ph.classList.toggle('bad', on); ph.closest('.tel').classList.toggle('bad', on); phHint.classList.toggle('bad', on); phHint.textContent = on ? 'Son 9 dígitos, por ejemplo 987 654 321.' : PH_HINT; };
   // se revisa al salir del campo, nunca mientras se escribe por primera vez
   ph.addEventListener('blur', () => { if (ph.value.trim()) setPhoneErr(!phoneOk()); });
-  adult.addEventListener('click', () => adult.setAttribute('aria-checked', adult.getAttribute('aria-checked') !== 'true'));
+  adult.addEventListener('click', () => { adult.setAttribute('aria-checked', adult.getAttribute('aria-checked') !== 'true'); adult.removeAttribute('aria-invalid'); adult.removeAttribute('aria-describedby'); });
   const shareText = invite => `Te mando una botella. Botella es una app para conversar por voz con gente que comparte tus gustos. Entra aquí: ${location.origin}/${invite ? '?de=' + invite : ''}`;
   const show = (r, anim) => {
     form.hidden = true; $('.sheet-head').hidden = true; const done = $('#done'); done.hidden = false;
     if (anim && !reduce) { done.classList.remove('in'); void done.offsetWidth; done.classList.add('in'); }
+    if (anim) setTimeout(() => $('#done-h').focus({ preventScroll: true }), 60);
     const first = (r.name || '').split(' ')[0];
     if (r.granted) {
       $('#done-eye').textContent = 'Tu lugar está guardado';

@@ -107,7 +107,7 @@ h3{font-weight:500;font-size:17px;letter-spacing:-.015em;margin:0}
 .chip:active{transform:scale(1.04,.92)}
 .paper{transition:transform .3s var(--in)}
 .paper:hover{transition-duration:.1s}
-.chip[aria-selected="true"]{background:var(--fg);color:var(--bg);box-shadow:none}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);box-shadow:none}
 .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .open-card{margin-top:24px;display:grid;gap:12px}
 .paper{background:var(--paper);color:var(--ink);border-radius:20px;padding:20px 20px 16px;box-shadow:0 30px 60px -30px rgba(2,10,20,.8)}
@@ -203,7 +203,7 @@ h3{font-weight:500;font-size:17px;letter-spacing:-.015em;margin:0}
 .f select{background:rgba(244,239,231,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B5AFAB' stroke-width='1.7'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center/18px}
 .f select option{background:var(--s2);color:var(--fg)}
 .f input:focus,.f select:focus{box-shadow:inset 0 0 0 1.5px var(--a)}
-.f input::placeholder{color:rgba(244,239,231,.4)}
+.f input::placeholder{color:rgba(244,239,231,.6)}
 .f small{font-size:13px;color:var(--fg-3)}
 .tel{display:flex;align-items:center;background:rgba(244,239,231,.06);box-shadow:inset 0 0 0 1px var(--line-2);border-radius:12px;padding-left:16px;transition:box-shadow .15s}
 .tel:focus-within{box-shadow:inset 0 0 0 1.5px var(--a)}
@@ -347,4 +347,23 @@ details p{margin:-8px 0 24px;color:var(--fg-2);max-width:56ch}
   .js .d-xl .wi,.js .hero-in>:not(h1),.js .ink,.js .chat>*{opacity:1;transform:none}
   .ph,.ph:not([data-ph="0"]){clip-path:none;transform:none;opacity:0}
   .ph.on{opacity:1}
+}
+
+/* ---------- accesibilidad ---------- */
+/* La barra que se esconde al bajar vuelve si el teclado llega a ella */
+.bar.hide:focus-within{transform:none}
+/* Toques de 44 px sin cambiar el dibujo: el área táctil crece por fuera */
+.wm,.bar-cta,.chip{position:relative}
+.bar .wm::after,.bar-cta::after,.chip::after{content:"";position:absolute;inset:-2px 0}
+.bar .wm::after{inset:-10px -4px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#done-h:focus{outline:none}
+/* Zoom al 200 % en un celular (unos 188 px de ancho): nada se sale. A 320 px o más no cambia nada. */
+@media (max-width:300px){
+  :root{--pad:16px}
+  .stages{grid-template-columns:repeat(2,1fr)}
+  .wv{gap:1px}
+  .bar-cta{padding:0 10px;font-size:14px}
+  .btn{white-space:normal;height:auto;min-height:48px;padding-block:8px;text-align:center}
+  .d-xl,.d-lg,.paper-q{overflow-wrap:break-word;hyphens:auto}
 }
