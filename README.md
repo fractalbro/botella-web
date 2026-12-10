@@ -1,7 +1,7 @@
 # Botella · sitio web
 
-La página para mandar por WhatsApp: cuenta qué es Botella, deja escuchar botellas de ejemplo y registra a los primeros 100 de Lima.
-Sitio estático sin build: `index.html`, `site.css`, `site.js`, `config.js`. Diseño "Carta náutica": mapa del mar de Lima, bitácora que avanza con el scroll y pase de registro, sin librerías. Voces de ejemplo en `v/` (las mismas de la app).
+La página para mandar por WhatsApp: cuenta qué es Botella, deja escuchar botellas de ejemplo y registra a las primeras 100 personas.
+Sitio estático sin build: `index.html`, `site.css`, `site.js`, `config.js`. Mismo sistema que la app elegante (botella-app/nueva): un solo mar de noche en fotos reales (`img/`, las mismas de la app) con grano de película, Geist en dos pesos y una sola acción turquesa por vista. Sin librerías y sin 3D. Voces de ejemplo en `v/` (las mismas de la app).
 
 ## Registro
 Quien se registra deja nombre, WhatsApp y distrito. La función `join_waitlist` lo guarda en la tabla `waitlist` del Supabase de la app:
