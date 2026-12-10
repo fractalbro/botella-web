@@ -300,6 +300,7 @@ details p{margin:-8px 0 24px;color:var(--fg-2);max-width:56ch}
 .odo>span{display:block;transition:transform .9s var(--in)}
 .odo i{display:block;height:1em;font-style:normal;text-align:center}
 
+@media (max-width:359px){.stages{gap:4px}.stages li{font-size:13px}}
 @media (max-height:620px) and (max-width:599px){
   .d-xl{font-size:38px}
   .lead{font-size:16px;margin-top:16px}
