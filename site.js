@@ -208,7 +208,8 @@
     if (y > 500 && y > lastY + 4) bar.classList.add('hide'); else if (y < lastY - 4 || y < 500) bar.classList.remove('hide');
     lastY = y;
     // la foto del capítulo que ocupa el centro de la pantalla
-    let k = 0; chs.forEach((c, i) => { if (c.getBoundingClientRect().top < innerHeight * .55) k = i; });
+    let k = 0; chs.forEach((c, i) => { const top = c.getBoundingClientRect().top; if (top < innerHeight * .55) k = i;
+      if (!reduce && i) { const p = clamp((innerHeight - top) / (innerHeight * .6)), e = 1 - Math.pow(1 - p, 2); phs[i].style.clipPath = `inset(${((1 - e) * 100).toFixed(2)}% 0 0 0)`; phs[i].style.transform = `scale(${(1.06 - e * .06).toFixed(4)})`; } });
     if (k !== shown) { phs.forEach((p, i) => p.classList.toggle('on', i === k)); shown = k; }
     scene.classList.toggle('dim', k === 1 && innerWidth < 900);
     if (!reduce && cst && near(cst)) { const p = along(cst, 1, .3) * cLines.length; cLines.forEach((l, i) => l.style.strokeDashoffset = (+l.dataset.l * (1 - clamp(p - i * .8))).toFixed(1)); }

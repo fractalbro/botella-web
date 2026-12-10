@@ -72,8 +72,9 @@ h3{font-weight:500;font-size:17px;letter-spacing:-.015em;margin:0}
 /* ---------- historia: un solo mar de noche, en fotos, detrás de cuatro capítulos ---------- */
 .story{position:relative;isolation:isolate}
 .scene{position:sticky;top:0;height:100lvh;margin-bottom:-100lvh;overflow:hidden;z-index:0;background:var(--bg)}
-.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;opacity:0;transform:scale(1.05);transition:opacity .9s var(--move),transform 1.4s var(--in);display:block}
-.ph.on{opacity:1;transform:none}
+/* capítulos en foto: cada foto nueva se destapa desde abajo sobre la anterior, al ritmo del scroll (el scroll manda) */
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;will-change:clip-path,transform}
+.ph:not([data-ph="0"]){clip-path:inset(100% 0 0 0)}
 /* en el celular la foto va a lo ancho y se sube un poco: el objeto queda arriba y el texto abajo, sobre la noche */
 @media (max-width:899px){
   .ph{height:auto;aspect-ratio:864/1536;top:var(--y,0);-webkit-mask-image:linear-gradient(#000 62%,transparent 96%);mask-image:linear-gradient(#000 62%,transparent 96%)}
@@ -343,5 +344,6 @@ details p{margin:-8px 0 24px;color:var(--fg-2);max-width:56ch}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .js .d-xl .wi,.js .hero-in>:not(h1),.js .ink,.js .chat>*{opacity:1;transform:none}
-  .ph{transform:none}
+  .ph,.ph:not([data-ph="0"]){clip-path:none;transform:none;opacity:0}
+  .ph.on{opacity:1}
 }
